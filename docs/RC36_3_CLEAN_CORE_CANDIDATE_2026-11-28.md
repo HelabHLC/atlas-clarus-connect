@@ -11,3 +11,7 @@ A separate local allowlisted package was built for owner acceptance, not for Wor
 
 ## Decision
 CLEAN_CORE_INTERNAL_REVIEW, deployment_allowed=false. Local owner acceptance only. Next: open and test new core in actual browser; decide scope of legacy workflow reintegration and revalidate public distribution and separately verified production installer. No change to production, staging, main or master data.
+
+## Subsequent owner-assisted browser acceptance
+
+Owner screenshot confirmed public H125_L075_C080 search without private import, swatch, spectrum and matching six-value key. Owner supplied Open DCM JSON confirming public CxF source provenance, nominal HLC target and local ICC calculation with PSOcoated_v3.icc SHA-256 c30ad2c01e8f93135ec7682c535e0a81bc2d177c301e196376c5f5838b5c8e86, relative intent, BPC off, CMYK16 [37764,0,64645,0], returned Lab [68.5324788093567,-36.8203130662441,56.8203194141388], DE00 5.78140630790649. Output status icc-calculated and evidence.iccCalculated true; physical proof and production approval false. Nested profile metadata calculation remains NOT_CALCULATED despite successful output; clarify metadata scope or synchronize this field before release. Browser result is owner-supplied, not independently replayed with these exact ICC bytes. No ICC file or private data uploaded. Actual browser CSV/JSON downloads and real-data BYOS import in Clean Core remain to be tested. No production changes.
