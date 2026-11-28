@@ -1,0 +1,69 @@
+name: RC36.3 isolated IONOS staging installer
+on:
+  push:
+    branches: [integration/rc36-wide-gamut-intake]
+    paths: ['wordpress-rc36-3-test/**', '.github/workflows/rc36-3-ionos-test.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact validated candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          gh release download v0.2.0-brand-palette-0.1.7 --pattern 'ATLAS_Clarus_Browser_Edition_Test_0.1.7_DE_EN.zip' --dir inputs
+          python3 rc36/prepare_candidate.py --base inputs/ATLAS_Clarus_Browser_Edition_Test_0.1.7_DE_EN.zip --out baseline
+          python3 rc36/prepare_byos_staging.py --candidate baseline --out candidate
+          python3 rc36/audit_reduced_release.py candidate --report evidence/reduced-inventory.json
+          python3 wordpress-rc36-3-test/build_installer.py --candidate candidate --out installer
+          (cd installer && sha256sum -c *.sha256)
+          cp installer/build-report.json evidence/
+      - name: Verify PHP and every packaged runtime file
+        run: |
+          if ! php -m | grep -qi '^zip$'; then sudo apt-get update -qq && sudo apt-get install -y php-zip; fi
+          unzip -q installer/ATLAS_Clarus_RC36.3_IONOS_Test_Installer.zip -d wordpress-rc36-3-test/plugin
+          php -l wordpress-rc36-3-test/plugin/atlas-clarus-rc36-3-test/atlas-clarus-rc36-3-test.php
+          php -l wordpress-rc36-3-test/plugin/atlas-clarus-rc36-3-test/runtime/rc36-3-test.php
+          php wordpress-rc36-3-test/test-router.php
+      - name: Local HTTP admin-route and direct runtime protection tests
+        run: |
+          php -S 127.0.0.1:8765 wordpress-rc36-3-test/test-router.php > evidence/router.log 2>&1 &
+          php -S 127.0.0.1:8766 -t wordpress-rc36-3-test/plugin > evidence/direct.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8765/production-sentinel >/dev/null && break; sleep 1; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8765/atlas-clarus-rc36-3-test/)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Test-Enabled: yes' http://127.0.0.1:8765/atlas-clarus-rc36-3-test/)" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Test-Admin: yes' http://127.0.0.1:8765/atlas-clarus-rc36-3-test/)" = 404
+          curl -fsS -D evidence/route-headers.txt -o /dev/null -H 'X-Test-Admin: yes' -H 'X-Test-Enabled: yes' http://127.0.0.1:8765/atlas-clarus-rc36-3-test/
+          grep -qi 'Cache-Control: private, no-store' evidence/route-headers.txt
+          grep -qi 'X-Robots-Tag: noindex' evidence/route-headers.txt
+          curl -fsS -H 'X-Test-Admin: yes' -H 'X-Test-Enabled: yes' http://127.0.0.1:8765/atlas-clarus-rc36-3-test/BUNDLE_MANIFEST.json > evidence/staging-manifest.json
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'X-Test-Admin: yes' -H 'X-Test-Enabled: yes' http://127.0.0.1:8765/atlas-clarus-rc36-3-test/absent)" = 404
+          test "$(curl -s -o evidence/direct-body.txt -w '%{http_code}' http://127.0.0.1:8766/atlas-clarus-rc36-3-test/runtime/rc36-3-test.php)" = 404
+          test ! -s evidence/direct-body.txt
+          curl -fsS http://127.0.0.1:8765/production-sentinel | grep 'production untouched'
+          echo 'PASS: access control, guarded ZIP, production fallthrough (local PHP doubles)' | tee evidence/http.txt
+      - name: Chromium storage isolation and staged explorer regression
+        run: |
+          npm ci --prefix browser-bundle/tests --ignore-scripts
+          browser-bundle/tests/node_modules/.bin/playwright install --with-deps chromium
+          node wordpress-rc36-3-test/test-storage.cjs | tee evidence/storage.txt
+          mv candidate candidate-original
+          unzip -q installer/rc36-3-test.zip -d candidate
+          cmp candidate-original/assets/atlas-data.js candidate/assets/atlas-data.js
+          node rc36/test-wide-gamut-browser.cjs
+      - name: Retain evidence only (no runtime redistribution before rights review)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rc36-3-ionos-staging-evidence
+          path: evidence/
+          if-no-files-found: warn
