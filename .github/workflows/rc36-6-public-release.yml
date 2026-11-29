@@ -1,0 +1,57 @@
+name: RC36.6 public release archive
+on:
+  push:
+    branches: [integration/rc36-wide-gamut-intake]
+    paths:
+      - '.github/workflows/rc36-6-public-release.yml'
+      - 'releases/rc36.6-public-byos-beta.1/archive_live.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rc36-6-public-release
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/integration/rc36-wide-gamut-intake'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: integration/rc36-wide-gamut-intake
+      - name: Fetch and verify the exact published source files
+        run: |
+          python3 releases/rc36.6-public-byos-beta.1/archive_live.py /tmp/rc366-artifacts --snapshot-only
+      - name: Public core and profile source UI regression
+        working-directory: releases/rc36.6-public-byos-beta.1/runtime
+        run: |
+          node test_core.cjs
+          node test_profile_sources.cjs
+      - name: Save verified runtime source on integration branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -c core.autocrlf=false add -- releases/rc36.6-public-byos-beta.1/runtime
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive SHA-256 verified RC36.6 public runtime from IONOS"
+            git push origin HEAD:refs/heads/integration/rc36-wide-gamut-intake
+          fi
+      - name: Reproduce both original ZIPs (exact hash gate)
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work python:3.13-trixie python -c "import sys; sys.path.insert(0,'releases/rc36.6-public-byos-beta.1'); import archive_live as a; from pathlib import Path; a.OUT=Path('/work/rc366-artifacts'); a.package([line.split('  ',1)[1] for line in (a.RUNTIME/'SHA256SUMS.txt').read_text().splitlines()]+['SHA256SUMS.txt'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc36-6-exact-public-packages
+          path: rc366-artifacts/
+          if-no-files-found: error
+      - name: Prepare draft GitHub release (do not publish automatically)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=v0.2.0-rc36.6-public-byos-beta.1
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; no overwrite or publish performed."
+            exit 0
+          fi
+          gh release create "$tag" rc366-artifacts/* --draft --prerelease --target "$(git rev-parse HEAD)" --title "ATLAS Clarus RC36.6 – Public BYOS Beta" --notes-file docs/RC36_6_PUBLIC_BYOS_BETA_RELEASE_2026-11-29.md
