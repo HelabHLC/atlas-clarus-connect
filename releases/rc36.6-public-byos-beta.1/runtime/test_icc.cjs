@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later; test with user-supplied local CMYK profile */
+const fs=require('fs'),vm=require('vm'),crypto=require('crypto'),path=require('path');
+if(!process.argv[2])throw Error('Usage: node test_icc.cjs LOCAL_CMYK_PROFILE.icc');
+const box={console,WebAssembly,TextDecoder,TextEncoder,Uint8Array,DataView,Float64Array,Uint16Array,ArrayBuffer,atob,setTimeout,clearTimeout,performance};vm.createContext(box);
+for(const n of ['lcms-worker.js','rc36-byos-lab-worker.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'assets',n),'utf8'),box);
+(async()=>{const profile=new Uint8Array(fs.readFileSync(process.argv[2])),lab=[75,-45.88611490808367,65.53216354311937];let a=await box.ATLAS_RC36_LAB_ROUNDTRIP({lab,profile,intent:'Relative colorimetric',bpc:false});console.log(JSON.stringify({profile_sha256:crypto.createHash('sha256').update(profile).digest('hex'),result:a},null,2));try{await box.ATLAS_RC36_LAB_ROUNDTRIP({lab,profile,intent:'Absolute colorimetric',bpc:false});throw Error('absolute unexpectedly allowed')}catch(e){if(!String(e).includes('Only relative'))throw e;console.log('PASS absolute blocked')}})().catch(e=>{console.error(e);process.exitCode=1});

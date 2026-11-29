@@ -1,0 +1,39 @@
+{
+  "version": "RC36.6-public-byos-beta.1",
+  "status": "PUBLIC_BYOS_BETA_CANDIDATE",
+  "deployment_allowed": false,
+  "public_release_authorized": false,
+  "base_runtime_sha256": "8d881742e4e04e726ef69863b17ce7cce314185d7350fa96a4b80e44053f2933",
+  "public_cxf_reference_count": 13283,
+  "private_extension_bundled": false,
+  "icc_profile_binaries_bundled": 0,
+  "supported_output_class": "prtr",
+  "supported_device_spaces": [
+    "CMYK",
+    "RGB "
+  ],
+  "rendering_intent": "Relative colorimetric",
+  "bpc": false,
+  "physical_proof": "NOT_MEASURED",
+  "production_approval": false,
+  "browser_acceptance": "PRIVATE_RC366_REPRESENTATIVE_EXPORTS_VERIFIED_PUBLIC_CANDIDATE_PENDING",
+  "wordpress_installer_included": false,
+  "base_private_rc364_zip_sha256": "0b1fed060a2d442e4a3596c62dda667bad8998f81650ef2a2d9b6033300cbdf0",
+  "profile_count_limit": 48,
+  "profile_byte_limit": 16777216,
+  "profile_total_byte_limit": 201326592,
+  "media_comparison_reference_scope": [
+    "PUBLIC_CXF_REFERENCE",
+    "ORIGINAL_MASTER_REFERENCE",
+    "SYNTHETIC_REFERENCE_RESEARCH"
+  ],
+  "media_comparison_tolerance_rule": "deltaE00 <= user tolerance",
+  "media_identity": "PROFILE_DESCRIPTION_ONLY_NOT_VERIFIED",
+  "base_rc365_zip_sha256": "0447c652e046aa097fe0722679e6b394f4740bbc99c9d86dec161f2916898d65",
+  "private_reference_count_after_verified_import": 20115,
+  "base_private_rc366_zip_sha256": "c39df7b36f968631f78c626bae11da55405f74b815c544893bd0b0787fb4f1f0",
+  "private_import_expected_total": 20115,
+  "epson_source_url": "https://epson.com/Support/Printers/Single-Function-Inkjet-Printers/SureColor-Series/Epson-SureColor-P9000-Commercial-Edition/s/SPT_SCP9000CE?review-filter=Windows+10+64-bit",
+  "epson_de_url": "https://www.epson.de/de_DE/support/sc/epson-surecolor-sc-p9000/s/s1439",
+  "epson_driver_direct_url_verified": false
+}

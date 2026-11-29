@@ -1,0 +1,51 @@
+{
+  "profile_source_ui_mock": "PASS",
+  "native_wasm_regression": {
+    "native_lcms_version": 2160,
+    "checks": 153,
+    "unique_profile_reference_pairs": 115,
+    "max_device_code_difference": 0,
+    "max_lab_component_difference": 0,
+    "max_de00_difference": 1.3322676295501878e-14,
+    "rankings_agree_within_numeric_tolerance": true
+  },
+  "status": "PUBLIC_BYOS_BETA_CANDIDATE",
+  "private_owner_browser_export_checks": [
+    {
+      "group": "PUBLIC_CXF_REFERENCE",
+      "count": 38,
+      "within_tolerance": 38,
+      "min_deltaE00": 0.013958975972269829,
+      "max_recalc_error": 1.6556200854722647e-14
+    },
+    {
+      "group": "SYNTHETIC_REFERENCE_RESEARCH",
+      "count": 38,
+      "within_tolerance": 0,
+      "min_deltaE00": 2.297987136938902,
+      "max_recalc_error": 6.217248937900877e-15
+    },
+    {
+      "group": "SYNTHETIC_REFERENCE_RESEARCH",
+      "count": 38,
+      "within_tolerance": 0,
+      "min_deltaE00": 3.36847758936922,
+      "max_recalc_error": 1.0658141036401503e-14
+    }
+  ],
+  "public_candidate_browser": "PENDING",
+  "unchanged_calculation_and_data_assets": [
+    "assets/lcms-worker.js",
+    "assets/public-core.js",
+    "assets/public-cxf-data.js",
+    "assets/rc36-byos-lab-card.js",
+    "assets/rc36-byos-lab-worker.js",
+    "assets/rc36-byos-profile-registry.js",
+    "assets/rc36-wide-gamut-integration.js",
+    "assets/rc365-media.js",
+    "assets/style.css"
+  ],
+  "public_core_and_private_import_node": "PASS",
+  "physical_proof": "NOT_MEASURED",
+  "production_approval": false
+}
