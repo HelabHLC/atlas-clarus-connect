@@ -26,10 +26,13 @@ Proposed shape:
     "rgb8": [0, 0, 0],
     "sourceDecision": {
       "source_space": "srgb",
+      "source_space_label": "sRGB IEC61966-2.1",
       "source_space_status": "ASSUMED_SRGB_UNVERIFIED",
       "user_confirmed": false,
       "source_icc_sha256": null,
-      "conversion_status": "NOT_PERFORMED"
+      "icc_space_conflict": false,
+      "conversion_status": "NOT_PERFORMED",
+      "warranty": "NO_SOURCE_COLOUR_ACCURACY_WARRANTY"
     }
   },
   "target": {
