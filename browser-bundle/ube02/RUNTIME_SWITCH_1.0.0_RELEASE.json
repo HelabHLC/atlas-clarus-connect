@@ -1,0 +1,17 @@
+{
+  "version": "UBE02 Runtime Switch 1.0.0",
+  "date": "2026-12-03",
+  "status": "INSTALLATION_CANDIDATE_NOT_DEPLOYED",
+  "archive": "ATLAS_Clarus_UBE02_Runtime_Switch_1.0.0_WordPress.zip",
+  "bytes": 14943,
+  "sha256": "fad542c3c36408c8128248efd80d3fa9520236c3d731f3ef40b42447f9d099fd",
+  "base_zip_sha256": "e1a6df95fe2f19e3fee5909e929035af427635bd26d9e2912e51abc0cab15544",
+  "existing_acms_gzip_sha256": "534fae85667e6ad244dcc7af332d06d2c6ee67cf96319f86511cc1fbb30cbb29",
+  "local_php_stub_checks": 22,
+  "new_runtime_checksum_entries": 330,
+  "prior_browser_mock_checks": 15,
+  "rollback": "Deactivation restores previous runtime options if the switched path is still active; no files deleted",
+  "deployment": "Requires admin ZIP upload and activation; WPWriter returned error, WPVibe supported plugin install takes WordPress.org slug. Live install not executed.",
+  "scope": "ACMS and exact shared lookup 171658 after activation; old picker and print bindings 13283",
+  "archive_uploaded_to_github": false
+}
