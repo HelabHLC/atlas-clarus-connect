@@ -1,0 +1,17 @@
+{
+    "passed": true,
+    "environment": "PHP local filesystem with WordPress option\/hook stubs; not live WordPress",
+    "checks": [
+        "verified UBE02 fixture matches live runtime hash",
+        "wrong base rejected, pointer unchanged",
+        "switch creates separate runtime",
+        "old runtime preserved",
+        "new runtime manifest hash",
+        "exact new HTML",
+        "331 new runtime manifest entries verified",
+        "existing ACMS gzip unchanged",
+        "idempotent activation",
+        "rollback restores UBE02 options",
+        "rollback retains both runtime directories"
+    ]
+}
