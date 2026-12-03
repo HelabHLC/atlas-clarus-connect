@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "legacy start, no download",
+    "extended mode without active session",
+    "real gzip import with fixture transport",
+    "48 paged previews from shared pool",
+    "pagination",
+    "synthetic family count",
+    "original family count",
+    "numeric HLC search",
+    "synthetic detail and real spectral plot",
+    "fixed spectrum handoff and read-only Lab",
+    "fixed formulation calculation completed",
+    "export preserves all 36 values, SID6 and ID",
+    "explicit unlock restores free Lab",
+    "single shared frame and download",
+    "legacy view and master retained",
+    "reset removes extended rows"
+  ],
+  "page_errors": [],
+  "environment": "Chromium local srcdoc; simulated deployment origin and transport; actual gzip bytes",
+  "passed": true
+}
