@@ -1,0 +1,53 @@
+{
+  "stage": "UBE02-candidate1",
+  "date": "2026-12-03",
+  "status": "LOCAL_INTEGRATION_TESTED_NOT_DEPLOYED",
+  "base": {
+    "version": "0.2.0-rc34.11-brand-palette-0.1.7",
+    "sha256": "e1a6df95fe2f19e3fee5909e929035af427635bd26d9e2912e51abc0cab15544",
+    "verified_original_manifest_entries": 328
+  },
+  "catalogue": {
+    "original": 13283,
+    "independent": 158375,
+    "combined": 171658,
+    "canonical_asset": "/wp-content/plugins/atlas-clarus-acms-public/runtime/library/ACMS_Open_Reference_RC1.csv.gz",
+    "duplicated": false
+  },
+  "test": {
+    "passed": true,
+    "environment": "Chromium set_content/srcdoc with test-only origin and fetch substitutions; real gzip fixture, not actual IONOS",
+    "checks": [
+      "legacy initial picker and no automatic ACMS download",
+      "legacy navigation library",
+      "legacy navigation wheel",
+      "legacy navigation colour-projects",
+      "legacy navigation colour-reduction",
+      "legacy navigation colour-handoff",
+      "legacy navigation print",
+      "legacy navigation appearance",
+      "ACMS native nav loads one frame",
+      "verified compressed reference import",
+      "shared exact lookup H125_L075_C080",
+      "shared exact lookup ACOPEN2P5::H000.0_L002.5_C002.5",
+      "same frame and single catalogue download",
+      "reset removes extended rows and updates shared lookup",
+      "legacy master count unchanged"
+    ],
+    "page_errors": []
+  },
+  "archive": {
+    "name": "ATLAS_Clarus_UBE02_Integration_Candidate.zip",
+    "bytes": 5288135,
+    "sha256": "56b68f22cfdbdfdebdb9d1592711ea5e85ba77292a6ffa48e1b047da6c755131",
+    "verified_entries": 11,
+    "archive_uploaded_to_github": false
+  },
+  "limitations": [
+    "Pinned original installer cannot install this patch",
+    "Full legacy feature regression and live HTTPS not executed",
+    "Existing picker, ranking, print bindings remain at 13283",
+    "Extended lookup and ACMS share activated 171658 pool",
+    "No physical or print approval"
+  ]
+}
