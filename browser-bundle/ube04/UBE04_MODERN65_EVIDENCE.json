@@ -1,0 +1,51 @@
+{
+  "stage": "UBE04 – Public Material Library",
+  "date": "2026-12-03",
+  "status": "LOCAL_TESTED_NOT_DEPLOYED",
+  "profile": "CHSOS Modern-65 direct source preview",
+  "source_page": "https://chsopensource.org/products/pigments-checker/",
+  "source_archive": "https://chsopensource.org/download/29954/?tmstv=1786253543",
+  "source_sha256": "b4ee32462325c5a447c752b43e1c0f872a92f9ed1e25327082cbb6e1756d95dc",
+  "permission_record": "https://github.com/HelabHLC/atlas-clarus-connect/issues/24",
+  "material_count": 65,
+  "reflectance_values": 2015,
+  "max_abs_diff_vs_previous_model": 1.1102230246251565e-16,
+  "tests": {
+    "passed": 9,
+    "environment": "local Chromium, original archived ZIP via simulated fetch",
+    "checks": [
+      "no automatic network request",
+      "one-click 65 component activation",
+      "fixed source URL and no credentials",
+      "2015 reconstructed reflectance samples match previous material model",
+      "tamper rejection",
+      "fixed spectrum calculation",
+      "fixed identity and provenance in export",
+      "failed network rejects activation",
+      "demo retained"
+    ]
+  },
+  "fixed_reference": {
+    "id": "H125_L075_C080",
+    "sid6": "0.0587_0.6376_0.5467_0.2654|469.4960|571.1348",
+    "sha256_float64le": "24beae06e2d5d53f6547c2cdd1b889e7fd95fe85247f5c77d7c41d37bfbd6eff",
+    "model_de00": 4.752826645123998,
+    "model_rms_pp": 10.422990130244315,
+    "tolerance": 1,
+    "within_tolerance": false
+  },
+  "archive": {
+    "name": "ATLAS_Clarus_UBE04_Modern65_Source_Preview.zip",
+    "bytes": 17451,
+    "sha256": "c256596ad6fff57dd060429c386ae4684cae23c13fd6486df5f599a04a208bb0",
+    "contains_spectral_source_data": false,
+    "archive_committed": false
+  },
+  "limits": [
+    "Direct source binary download unavailable through retrieval tools; real HTTPS/CORS not tested",
+    "65 modern components not equivalent to Basis-86; historical and supplementary reconstruction pending",
+    "No physical proof, no dosing instructions",
+    "No live changes, existing local profiles retained",
+    "Source-only candidate not installable WordPress plugin; full source package separate"
+  ]
+}
