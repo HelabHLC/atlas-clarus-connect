@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-03",
+  "release": "UBE05 v0.1.1",
+  "public_url": "https://arbe-lambda-star.com/atlas-clarus-browser-bundle/",
+  "evidence_scope": "Public preview test, followed by server-side live-state and rendered selection checks; no repeated solver run on regular public page",
+  "preview": {
+    "status": "PUBLIC_BASIS86_INTEGRATION_VERIFIED",
+    "version": "0.1.1",
+    "anonymous_page_request": true,
+    "reference_identity_tested": true,
+    "acms_solver_tested": true,
+    "activation": true,
+    "components": 86,
+    "reflectance_values": 2666,
+    "modern65_source_verified": true,
+    "archived21_model_values_verified": true,
+    "external_source_download_attempted": false,
+    "model_de00": 0.2833557507380828,
+    "legacy_model_de00": 0.2833557507380714,
+    "delta_vs_legacy": 1.1379786002407855e-14,
+    "within_model_tolerance": true,
+    "reference_id": "H125_L075_C080",
+    "physical_validation": false,
+    "production_release": false,
+    "byom_option_retained": true
+  },
+  "source_reconstruction": {
+    "status": "ARCHIVE21_SOURCE_RECONSTRUCTION_VERIFIED",
+    "scope": "LOCAL_UPLOADED_SOURCE_ARCHIVE_COMPARISON",
+    "components_verified": 21,
+    "values_compared": 651,
+    "rounded_equal_values": 651,
+    "max_abs_diff": 4.919786050772146e-9,
+    "rounding_decimal_places": 8,
+    "independent_https_source_download_verified": false
+  },
+  "boundaries": [
+    "Physical formulation validation remains pending",
+    "Single-reference model accuracy is not a general accuracy claim",
+    "BYOM option retention is not a full BYOM workflow test",
+    "No raw CHSOS data or private model included",
+    "This documentation commit does not contain the deployed plugin ZIP or a complete software backup"
+  ]
+}
