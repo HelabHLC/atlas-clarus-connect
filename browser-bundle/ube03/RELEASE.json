@@ -1,0 +1,27 @@
+{
+  "stage": "UBE03",
+  "date": "2026-12-03",
+  "status": "LOCAL_TESTED_NOT_DEPLOYED",
+  "archive": "ATLAS_Clarus_UBE03_Runtime_Switch_1.0.0_WordPress.zip",
+  "bytes": 17596,
+  "sha256": "c60308671d972b2668b520917c60fa36c1f045a9488082f3904f13a3198f6137",
+  "browser_checks": 16,
+  "installer_stub_checks": 11,
+  "source_runtime_manifest_sha256": "639ae5c3347340ef8ce26808ced8bae11d0299519f4a6898edcc1fd18ace5aa5",
+  "notes": "Live runtime option read matches expected base; user-side upload required; local simulated origin/transport and PHP stubs, no live switch. Browser screenshot includes legacy storage warning under srcdoc; existing saved palettes not tested. No physical proof or print approval.",
+  "files": {
+    "browse.js": "ead2000138d299513b24e75fed078bf6f09a64a8ec2edede68e465a784e49d8f",
+    "fixed.js": "41685083144113abace21e1d2f817b4a63f3d3d497bfd193c5d4de221806570e",
+    "panel.html": "d23ecc5511eca152fd650947b13adbf838cb6803d8d38db85ed4e536378bec96",
+    "ube03.js": "c1c750d24c3cb1340cb31898a9e1d3145c5870d277a7fdc679e96c3d263a3258",
+    "build.py": "00ee0eefafb1f79d2e4c9c4308537e8d31f1f3c09ea4d787fb79d580e259afde",
+    "package.py": "cb3271acfa1de49d620daa9b85d7b5d3a5f9b049d418e1b5b80f227183f080c1",
+    "test.py": "e1df3fb7a12f9a042ceb825bccf36ae3fb0d9d63e30c30d07099e19b85db720e",
+    "test_switch.php": "829823de9e00785608ce1179215984ba6132cc622bc630ce5b9f0e3b52e45c8e",
+    "test_result.json": "9ad9e615dd9439dc5be01090af791a1794ab23941e513b89bb70327d6ce8fdca",
+    "switch_test_result.json": "e77539e7d33f3a9c1e5a73706250d9404f2054f0cee54201f54e007675bde14e",
+    "plugin/atlas-clarus-ube03-switch/atlas-clarus-ube03-switch.php": "be2dcfdb6e8462e363287ec89bf647e62e8f9df7a81992e9080936c52dbb0697",
+    "patches.json": "62f8f7aa3fe7919cbd345ab09df4603528738d8340e216c4ee35bdfda653ca42",
+    "plugin/atlas-clarus-ube03-switch/README.txt": "28b689d70e611ee1f2fac533d917db1524e8e1a0910723576ebe7ffcda7e4af0"
+  }
+}
