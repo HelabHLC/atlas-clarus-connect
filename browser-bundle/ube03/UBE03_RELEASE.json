@@ -1,0 +1,59 @@
+{
+  "stage": "UBE03 – Extended Visual Colour Library",
+  "date": "2026-12-03",
+  "status": "LOCAL_TESTED_NOT_DEPLOYED",
+  "base": {
+    "live_option_sha256": "639ae5c3347340ef8ce26808ced8bae11d0299519f4a6898edcc1fd18ace5aa5",
+    "verified_runtime_entries": 330
+  },
+  "package": {
+    "name": "ATLAS_Clarus_UBE03_Runtime_Switch_1.0.0_WordPress.zip",
+    "bytes": 17596,
+    "sha256": "c60308671d972b2668b520917c60fa36c1f045a9488082f3904f13a3198f6137",
+    "archive_committed": false
+  },
+  "catalogue": {
+    "original": 13283,
+    "synthetic": 158375,
+    "combined": 171658,
+    "gzip_sha256": "534fae85667e6ad244dcc7af332d06d2c6ee67cf96319f86511cc1fbb30cbb29",
+    "single_download_per_test_session": true,
+    "page_size": 48
+  },
+  "browser": {
+    "passed": 16,
+    "errors": [],
+    "environment": "Chromium local srcdoc; simulated deployment origin and transport; actual gzip bytes",
+    "checks": [
+      "legacy start, no download",
+      "extended mode without active session",
+      "real gzip import with fixture transport",
+      "48 paged previews from shared pool",
+      "pagination",
+      "synthetic family count",
+      "original family count",
+      "numeric HLC search",
+      "synthetic detail and real spectral plot",
+      "fixed spectrum handoff and read-only Lab",
+      "fixed formulation calculation completed",
+      "export preserves all 36 values, SID6 and ID",
+      "explicit unlock restores free Lab",
+      "single shared frame and download",
+      "legacy view and master retained",
+      "reset removes extended rows"
+    ]
+  },
+  "installer": {
+    "passed": 11,
+    "environment": "PHP local filesystem with WordPress option/hook stubs; not live WordPress",
+    "new_manifest_entries": 331,
+    "rollback": "Deactivate UBE03 while leaving UBE02, Browser Edition and ACMS active"
+  },
+  "limitations": [
+    "Live deployment not executed",
+    "Existing saved palettes not tested; local srcdoc storage warning",
+    "Legacy picker and print bindings remain on 13283",
+    "No physical or print approval",
+    "Complete source patches and installer are in separate ZIP; this GitHub record alone is not the package"
+  ]
+}
