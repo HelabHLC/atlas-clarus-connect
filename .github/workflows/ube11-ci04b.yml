@@ -1,0 +1,52 @@
+name: UBE11.14 CI04B protected Yamato installer
+on:
+  push:
+    branches: [integration/ube11-14-ci04b-yamato]
+    paths:
+      - 'wordpress-ci04b/**'
+      - '.github/workflows/ube11-ci04b.yml'
+permissions:
+  contents: read
+jobs:
+  yamato-installer:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        php: ["7.4", "8.3"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: zip
+      - name: Rebuild pinned candidate
+        run: python browser-bundle/ube11-ci02/build_candidate.py --output-dir "${RUNNER_TEMP}/ci04b-bundle"
+      - name: Reproduce independent installer
+        run: python wordpress-ci04b/build_private.py --bundle "${RUNNER_TEMP}/ci04b-bundle/ATLAS_Clarus_Browser_Bundle_v0.2.1-rc1-acms-navigation.zip" --output-dir "${RUNNER_TEMP}/ci04b-plugin"
+      - name: Test PHP wrapper, access and exact transformation
+        run: |
+          set -euo pipefail
+          unzip -q "${RUNNER_TEMP}/ci04b-plugin/"*.zip -d "${RUNNER_TEMP}/ci04b-extracted"
+          root="${RUNNER_TEMP}/ci04b-extracted/atlas-clarus-ci04b-yamato"
+          php -l "$root/atlas-clarus-ci04b-yamato.php"
+          php -l "$root/payload.php"
+          unzip -p "${RUNNER_TEMP}/ci04b-bundle/"*.zip atlas-clarus-browser-bundle/index.html | sha256sum | cut -d ' ' -f1 > "${RUNNER_TEMP}/ci04b-html.sha256"
+          php wordpress-ci04b/test_private.php "$root" "${RUNNER_TEMP}/ci04b-html.sha256" "${RUNNER_TEMP}/yamato.html"
+          test -z "$(php "$root/payload.php")"
+          test -z "$(php "$root/atlas-clarus-ci04b-yamato.php")"
+      - name: Real browser same-origin synthetic storage acceptance
+        if: matrix.php == '8.3'
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python wordpress-ci04b/test_storage.py --html "${RUNNER_TEMP}/yamato.html"
+      - name: Archive evidence only
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci04b-evidence-php-${{ matrix.php }}
+          path: ${{ runner.temp }}/ci04b-plugin/installer-evidence.json
+          retention-days: 14
