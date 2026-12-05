@@ -1,0 +1,33 @@
+name: UBE11.14 CI03 private browser acceptance
+on:
+  push:
+    branches: [integration/ube11-14-ci03-private-browser]
+    paths:
+      - 'browser-bundle/ube11-ci03/**'
+      - '.github/workflows/ube11-ci03.yml'
+permissions:
+  contents: read
+jobs:
+  private-chromium-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Rebuild exact CI02 candidate without deploying
+        run: python browser-bundle/ube11-ci02/build_candidate.py --output-dir "${RUNNER_TEMP}/ube11-ci03"
+      - name: Install Chromium test runner
+        run: |
+          python -m pip install playwright==1.56.1
+          python -m playwright install --with-deps chromium
+      - name: Execute actual file URL browser tests and isolated live navigation
+        run: python browser-bundle/ube11-ci03/test_browser.py --candidate-dir "${RUNNER_TEMP}/ube11-ci03" --evidence "${RUNNER_TEMP}/ube11-ci03/browser-evidence.json"
+      - name: Retain evidence only
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ube11-ci03-browser-evidence
+          path: ${{ runner.temp }}/ube11-ci03/*evidence.json
+          retention-days: 14
