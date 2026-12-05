@@ -1,0 +1,25 @@
+name: UBE11.14 CI02 versioned ACMS navigation
+on:
+  push:
+    branches: [integration/ube11-14-ci02-acms-navigation]
+    paths:
+      - 'browser-bundle/ube11-ci02/**'
+      - '.github/workflows/ube11-ci02.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-navigation-candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build and verify two independent candidates from pinned RC28
+        run: python browser-bundle/ube11-ci02/build_candidate.py --output-dir "${RUNNER_TEMP}/ube11-ci02"
+      - name: Retain numeric integrity evidence only
+        uses: actions/upload-artifact@v7
+        with:
+          name: ube11-ci02-integrity-evidence
+          path: ${{ runner.temp }}/ube11-ci02/evidence.json
+          retention-days: 14
