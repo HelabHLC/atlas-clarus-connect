@@ -1,0 +1,47 @@
+name: UBE11.14 CI04 private WordPress installer
+on:
+  push:
+    branches: [integration/ube11-14-ci04-private-wordpress]
+    paths:
+      - 'wordpress-ci04/**'
+      - '.github/workflows/ube11-ci04.yml'
+permissions:
+  contents: read
+jobs:
+  private-installer:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.3"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: zip
+      - name: Rebuild pinned CI02 browser bundle
+        run: python browser-bundle/ube11-ci02/build_candidate.py --output-dir "${RUNNER_TEMP}/ci04-bundle"
+      - name: Build reproducible separate installer
+        run: python wordpress-ci04/build_private.py --bundle "${RUNNER_TEMP}/ci04-bundle/ATLAS_Clarus_Browser_Bundle_v0.2.1-rc1-acms-navigation.zip" --output-dir "${RUNNER_TEMP}/ci04-plugin"
+      - name: Test real PHP wrapper, exact HTML, denial and tamper vectors
+        run: |
+          set -euo pipefail
+          unzip -q "${RUNNER_TEMP}/ci04-plugin/"*.zip -d "${RUNNER_TEMP}/ci04-extracted"
+          root="${RUNNER_TEMP}/ci04-extracted/atlas-clarus-ci04-private"
+          php -l "$root/atlas-clarus-ci04-private.php"
+          php -l "$root/payload.php"
+          unzip -p "${RUNNER_TEMP}/ci04-bundle/"*.zip atlas-clarus-browser-bundle/index.html | sha256sum | cut -d ' ' -f1 > "${RUNNER_TEMP}/ci04-html.sha256"
+          php wordpress-ci04/test_private.php "$root" "${RUNNER_TEMP}/ci04-html.sha256"
+          test -z "$(php "$root/payload.php")"
+          test -z "$(php "$root/atlas-clarus-ci04-private.php")"
+          echo "PASS: direct PHP invocation emits no payload"
+      - name: Retain evidence only, not installer
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci04-evidence-php-${{ matrix.php }}
+          path: ${{ runner.temp }}/ci04-plugin/installer-evidence.json
+          retention-days: 14
