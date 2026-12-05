@@ -58,6 +58,9 @@ def local_check(browser, file_url, width, height):
     expect(page.locator("#palette-count")).to_have_text("1")
     before = page.evaluate("localStorage.getItem('atlasClarusPalettesV3')")
     check(before is not None, "palette not persisted")
+    # Close the drawer through its normal user-facing control before navigation.
+    page.locator("#palette-close").click()
+    expect(page.locator("#palette-drawer")).not_to_have_class("palette-drawer open")
     page.locator("a.brand").click()
     expect(link).to_be_visible()
     # Test the actual click against a controlled destination, without contacting any external host.
